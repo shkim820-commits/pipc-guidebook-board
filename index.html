@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개인정보위 안내서 보드</title>
+<meta name="description" content="개인정보보호위원회가 펴낸 안내서 42종을 분류·대상별로 정리하고 최신 판본과 원문 링크를 붙인 보드입니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="개인정보위 안내서 보드">
+<meta property="og:description" content="개인정보위 안내서 42종을 분류·대상별로 정리했습니다. 최신 판본과 원문 링크 포함.">
+<style>
+:root{--ink:#171C61;--acc:#00A0E9;--bg:#F4F6FA;--card:#fff;--line:#D5DCE8;--mut:#5B6475;--txt:#1f2430;--chip:#EEF3FA;
+  --new:#0E8A5F;--newBg:#E3F6EE;--old:#B7791F;--oldBg:#FFF4DE;--keep:#5B6475;--keepBg:#EEF1F6;--due:#C0392B;--dueBg:#FDECEA}
+@media (prefers-color-scheme:dark){:root{--ink:#A9BBFF;--acc:#3FC1F5;--bg:#0F1324;--card:#171C33;--line:#2C3556;--mut:#9AA3BC;--txt:#E6E9F2;--chip:#222A47;
+  --newBg:#123A2D;--new:#5FD3A4;--oldBg:#3A2E12;--old:#F2C46B;--keepBg:#232A42;--keep:#A9B1C7;--dueBg:#3D1C1A;--due:#FF8C80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Malgun Gothic','Noto Sans KR',sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{padding:30px 0 10px}
+header small{color:var(--acc);font-weight:bold;letter-spacing:2px;font-size:12px}
+header h1{margin:4px 0 6px;font-size:28px;color:var(--ink)}
+header p{margin:0;color:var(--mut);font-size:14px}
+header p a{color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;font-size:12.5px;color:var(--mut)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0;font-size:12.5px}
+.nav b{color:var(--mut);font-weight:normal;margin-right:4px}
+.nav a,.nav .here{padding:3px 10px;border-radius:3px;text-decoration:none;white-space:nowrap}
+.nav .here{background:var(--ink);color:var(--card);font-weight:bold}
+.nav a{background:var(--chip);color:var(--txt)}
+.nav a:hover{background:var(--acc);color:#fff}
+.st{display:inline-block;font-size:11.5px;font-weight:bold;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.st.new{background:var(--newBg);color:var(--new)}.st.old{background:var(--oldBg);color:var(--old)}.st.keep{background:var(--keepBg);color:var(--keep)}
+.tier{display:inline-block;font-size:11px;font-weight:bold;border:1px solid var(--line);padding:0 5px;border-radius:3px;color:var(--mut)}
+.tier.T1{border-color:var(--acc);color:var(--acc)}.tier.T3{border-color:var(--due);color:var(--due)}
+section{margin:26px 0}
+h2{font-size:17px;color:var(--ink);margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+h2 small{font-size:12.5px;color:var(--mut);font-weight:normal}
+/* 최근 개정 */
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tl div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:10px 12px;font-size:13px;cursor:pointer}
+.tl div.soon{border-top-color:var(--new)}
+.tl b{display:block;font-size:15px;color:var(--ink)}
+.tl span{color:var(--mut);font-size:12px}
+/* 매트릭스 */
+.mx{width:100%;border-collapse:collapse;font-size:13px;background:var(--card)}
+.mx th,.mx td{border:1px solid var(--line);padding:8px 9px;vertical-align:top;text-align:left}
+.mx thead th{background:var(--ink);color:#fff;font-size:12.5px}
+@media (prefers-color-scheme:dark){.mx thead th{color:#0F1324}}
+.mx tbody th{background:var(--chip);white-space:nowrap;color:var(--ink)}
+.mx td a{display:block;color:var(--txt);text-decoration:none;cursor:pointer;margin-bottom:3px}
+.mx td a:hover{color:var(--acc)}
+.mx td a::before{content:"· ";color:var(--acc)}
+.scroll{overflow-x:auto}
+/* 필터 + 카드 */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input{flex:1;min-width:180px;padding:9px 11px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font:inherit;font-size:14px}
+.fl{display:flex;flex-wrap:wrap;gap:5px}
+.fl button{border:0;background:var(--chip);color:var(--txt);padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;border-radius:3px}
+.fl button.on{background:var(--ink);color:var(--card)}
+.grp{font-size:13px;font-weight:bold;color:var(--ink);margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.c{background:var(--card);border:1px solid var(--line);padding:13px 15px;scroll-margin-top:20px}
+.c.hl{outline:3px solid var(--acc)}
+.c .top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.c .kind{background:var(--chip);padding:1px 6px;border-radius:3px}
+.c .no{margin-left:auto;font-weight:bold;color:var(--mut)}
+.c h3{font-size:15.5px;margin:7px 0 2px;line-height:1.4}
+.c .org{font-size:12.5px;color:var(--mut)}
+.c .ins{margin:8px 0 6px;display:flex;flex-wrap:wrap;gap:4px}
+.c .ins span{font-size:11.5px;border:1px solid var(--acc);color:var(--acc);padding:0 6px;border-radius:3px}
+.c p{margin:6px 0;font-size:13.5px}
+.c .chg{font-size:12.5px;background:var(--chip);padding:6px 8px;margin-top:8px}
+.c .nx{font-size:12.5px;color:var(--due);margin-top:5px}
+.c .src{font-size:12px;margin-top:8px;display:flex;gap:8px;align-items:center}
+.c .src a{color:var(--acc);text-decoration:none;font-weight:bold}
+footer{color:var(--mut);font-size:12px;padding:20px 0 50px;border-top:1px solid var(--line);margin-top:30px}
+footer a{color:var(--acc)}
+@media (max-width:640px){.wrap{padding:0 16px}.cards{grid-template-columns:1fr}header h1{font-size:23px}
+  h2{flex-direction:column;align-items:flex-start;gap:2px}}
+</style></head><body>
+<div class="wrap">
+<header>
+  <small>INSIGHT SOLUTION · PIPC GUIDEBOOKS</small>
+  <h1>개인정보위 안내서 보드</h1>
+  <p>개인정보보호위원회가 펴낸 안내서를 분류·대상별로 모았습니다. 목록 기준 <b id="base"></b>
+     (<a id="baseurl" href="#" target="_blank" rel="noopener">원문 공지 ↗</a>) · 보드 갱신 <b id="asof"></b> · 안내서 <b id="cnt"></b>종</p>
+  <nav class="nav"><b>보드</b>
+    <span class="here">개인정보위 안내서</span>
+    <a href="https://shkim820-commits.github.io/insurance-ai-reg-board/" target="_blank" rel="noopener">보험 AI 규제 ↗</a>
+  </nav>
+  <div class="legend">
+    <span><span class="st new">최신 개정</span> 2026년에 새로 내거나 고친 것</span>
+    <span><span class="st keep">현행</span> 최신판이 그대로 유지</span>
+    <span><span class="st old">구판 주의</span> 2021년 이전 판본 · 이후 법 개정 미반영</span>
+    <span><span class="tier T1">T1</span> 개인정보위 게시판 원문 확인 <span class="tier T3">T3</span> 원문 위치 미확인</span>
+  </div>
+</header>
+
+<section><h2>2026년에 바뀐 안내서 <small>누르면 아래 상세 카드로 이동합니다</small></h2><div class="tl" id="tl"></div></section>
+
+<section><h2>분류 × 대상으로 보기 <small>내 업무에 해당하는 칸부터 보세요</small></h2>
+  <div class="scroll"><table class="mx" id="mx"></table></div></section>
+
+<section><h2>전체 안내서</h2>
+  <div class="bar"><input id="q" type="search" placeholder="안내서명·소관부서·키워드 검색"></div>
+  <div class="bar"><div class="fl" id="fCat"></div></div>
+  <div class="bar"><div class="fl" id="fWho"></div></div>
+  <div class="bar"><div class="fl" id="fSt"></div></div>
+  <div id="list"></div>
+</section>
+
+<footer>개인정보보호위원회 <b>안내서 게시판</b>(정책·법령 &gt; 법령정보 &gt; 안내서)에 올라온 원문을 기준으로 정리했으며 법률 자문이 아닙니다.
+각 카드의 원문 링크에서 최신 파일을 내려받아 확인하세요.<br>
+게시판 전체 보기: <a href="https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS217&amp;mCode=D010030000" target="_blank" rel="noopener">pipc.go.kr 안내서 게시판 ↗</a> · 인사이트솔루션</footer>
+</div>
+<script>
+const ASOF='2026-11-28';
+const BASE='2026-10-30';
+const BASEURL='https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=12605';
+const P='https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=';
+const CATS=['총론·법령해설','권리·처리방침','안전조치·유출대응','AI·신기술','가명·데이터 활용','영상·생체정보','영향평가·인증','마이데이터','분야·대상별'];
+const WHOS=['공공기관','민간기업','소상공인','AI·데이터','의료·교육','해외사업자'];
+// status: new(2026년 개정) | keep(현행 유지) | old(구판 주의)
+const ITEMS=[
+{no:1,id:'g01',cat:'총론·법령해설',name:'개인정보 질의응답 모음집',doc:'2025.12.',org:'심사총괄담당관',date:'2025-12-30',
+ who:['공공기관','민간기업','소상공인'],status:'keep',tier:'T1',
+ what:'실무에서 자주 나오는 질문을 법 조문 순서대로 모아 답했다. 해석이 애매할 때 가장 먼저 펴 보는 자료다.',url:P+'11718'},
+{no:2,id:'g02',cat:'총론·법령해설',name:'개인정보 보호 법령 및 지침·고시 해설',doc:'2020.12.',org:'개인정보보호위원회',date:'2020-12-02',
+ who:['공공기관','민간기업'],status:'old',tier:'T1',
+ what:'법·시행령·표준지침·고시를 조문별로 푼 기본 해설서다. 가장 두껍고 근거를 찾을 때 쓴다.',
+ note:'2020년판이라 2023년 전면개정과 이후 고시 개정은 반영돼 있지 않다. 조문 번호를 현행 법령과 반드시 대조할 것.',url:P+'6968'},
+{no:3,id:'g03',cat:'총론·법령해설',name:'개인정보 처리 통합 안내서',doc:'2025.7.',org:'개인정보보호정책과',date:'2025-07-14',
+ who:['공공기관','민간기업','소상공인'],status:'keep',tier:'T1',
+ what:'수집·이용 → 제공·위탁 → 보관 → 파기까지 처리 단계별 의무를 하나로 묶었다. 흩어져 있던 여러 가이드라인을 통합한 문서다.',url:P+'11352'},
+{no:4,id:'g04',cat:'분야·대상별',name:'분야별 개인정보보호 안내서',doc:'2024.12.',org:'개인정보보호정책과',date:'2024-12-30',
+ who:['민간기업','소상공인','의료·교육'],status:'keep',tier:'T1',
+ what:'인사·노무, 의료기관, 학원, 공동주택 등 분야마다 자주 생기는 처리 사례와 유의점을 모았다.',url:P+'10898'},
+{no:5,id:'g05',cat:'총론·법령해설',name:'긴급상황 시 개인정보 처리 및 보호수칙',doc:'2024.12.',org:'개인정보보호정책과',date:'2024-12-30',
+ who:['공공기관'],status:'keep',tier:'T1',
+ what:'재난·감염병 같은 긴급상황에서 동의 없이 처리할 수 있는 범위와, 상황이 끝난 뒤의 파기·사후 조치를 정했다.',url:P+'10894'},
+{no:6,id:'g06',cat:'분야·대상별',name:'아동·청소년 개인정보 보호 안내서',doc:'2024.12.',org:'개인정보보호정책과',date:'2024-12-30',
+ who:['민간기업','의료·교육'],status:'keep',tier:'T1',
+ what:'만 14세 미만 법정대리인 동의 확인, 아동 눈높이 고지, 어릴 때 올린 게시물 삭제 지원(지우개 사업)을 다룬다.',url:P+'10896'},
+{no:7,id:'g07',cat:'권리·처리방침',name:'인터넷 자기게시물 접근배제요청권 가이드라인',doc:'2024.12.',org:'개인정보보호정책과',date:'2024-12-30',
+ who:['민간기업'],status:'keep',tier:'T1',
+ what:'본인이 올렸지만 지울 수 없게 된 게시물을 가려 달라고 요청할 때, 사업자가 밟아야 하는 처리 절차다.',url:P+'10895'},
+{no:8,id:'g08',cat:'권리·처리방침',name:'자동화된 결정에 대한 정보주체의 권리 안내서',doc:'2024.9.',org:'개인정보보호정책과',date:'2024-09-26',
+ who:['민간기업','AI·데이터','공공기관'],status:'keep',tier:'T1',
+ what:'법 제37조의2. 사람 개입 없이 AI로만 내린 결정에 대해 거부·설명을 요구받았을 때의 판단 기준과 처리 절차다. AI 심사·자동 거절을 쓰는 곳이면 필수.',url:P+'10613'},
+{no:9,id:'g09',cat:'안전조치·유출대응',name:'개인정보의 안전성 확보조치 기준 안내서',doc:'2026.11.',org:'신기술개인정보과',date:'2026-11-05',
+ who:['공공기관','민간기업','소상공인','AI·데이터'],status:'new',tier:'T1',
+ what:'고시 조문별 해설. 접근권한 관리, 암호화, 접속기록 보관, 백업·복구 등 지켜야 할 기술적·관리적 조치의 최저선이다.',
+ note:'2026년 11월 개정판. 이전 2025.11. 판은 과거 안내서로 내려갔다.',url:P+'12611'},
+{no:10,id:'g10',cat:'영상·생체정보',name:'생체정보 보호 안내서',doc:'2024.12.',org:'개인정보보호정책과',date:'2024-12-30',
+ who:['민간기업','AI·데이터'],status:'keep',tier:'T1',
+ what:'얼굴·지문·홍채 같은 생체인식정보의 별도 동의, 원본 폐기, 특징정보 보관 기준을 정했다.',url:P+'10900'},
+{no:11,id:'g11',cat:'영상·생체정보',name:'고정형 영상정보처리기기 설치·운영 안내서',doc:'2024.12.',org:'개인정보보호정책과',date:'2024-12-30',
+ who:['공공기관','민간기업','소상공인'],status:'keep',tier:'T1',
+ what:'CCTV 설치 허용 사유, 안내판, 열람 청구 대응, 보관 기간과 파기를 다룬다.',url:P+'10901'},
+{no:12,id:'g12',cat:'영상·생체정보',name:'이동형 영상정보처리기기를 위한 개인영상정보 보호·활용 안내서',doc:'2024.9.',org:'개인정보보호위원회',date:'2024-10-14',
+ who:['공공기관','민간기업','AI·데이터'],status:'keep',tier:'T1',
+ what:'드론·웨어러블캠·자율주행차 촬영의 허용 범위와 촬영 사실을 알리는 방법을 정했다.',url:P+'10679'},
+{no:13,id:'g13',cat:'가명·데이터 활용',name:'합성데이터 생성 및 활용 안내서',doc:'2024.12.',org:'개인정보보호정책과',date:'2025-01-03',
+ who:['AI·데이터'],status:'keep',tier:'T1',
+ what:'원본을 대신할 합성데이터를 만드는 절차, 재식별 위험 평가, 쓸 수 있는 범위를 정리했다.',url:P+'10915'},
+{no:14,id:'g14',cat:'분야·대상별',name:'스마트도시 개인정보 보호 안내서',doc:'2024.12.',org:'개인정보보호정책과',date:'2024-12-30',
+ who:['공공기관'],status:'keep',tier:'T1',
+ what:'스마트시티에서 영상·위치·센서 데이터를 모으고 연계할 때의 보호조치를 다룬다.',url:P+'10899'},
+{no:15,id:'g15',cat:'가명·데이터 활용',name:'가명정보 처리 가이드라인',doc:'2026.3. 개정',org:'데이터안전정책과',date:'2026-03-31',
+ who:['공공기관','민간기업','AI·데이터','의료·교육'],status:'new',tier:'T1',
+ what:'목적 설정 → 위험성 검토 → 가명처리 → 적정성 검토 → 안전조치, 그리고 결합 신청까지의 전 절차 기준이다. 데이터 활용의 기본 문서.',
+ note:'2026년 3월 개정판.',url:P+'11931'},
+{no:16,id:'g16',cat:'가명·데이터 활용',name:'공공분야 가명정보 제공 실무 안내서',doc:'2021.1. · 부처합동(행안부)',org:'개인정보보호위원회',date:'2024-02-19',
+ who:['공공기관'],status:'old',tier:'T1',
+ what:'공공기관이 보유 데이터를 가명처리해 외부에 제공할 때의 심사·계약·사후관리 실무다.',
+ note:'2021년 1월 자료다. 가명정보 처리 가이드라인(2026.3.)과 어긋나는 부분은 가이드라인을 따른다.',url:P+'9934'},
+{no:17,id:'g17',cat:'가명·데이터 활용',name:'교육분야 가명·익명처리 가이드라인',doc:'2024.8. · 부처합동(교육부)',org:'개인정보보호위원회',date:'2024-08-14',
+ who:['의료·교육','공공기관'],status:'keep',tier:'T1',
+ what:'학교·교육기관이 학생 데이터를 가명·익명처리해 연구나 정책에 쓸 때의 기준이다.',url:P+'10425'},
+{no:18,id:'g18',cat:'가명·데이터 활용',name:'보건의료 데이터 활용 가이드라인',doc:'2025.12. · 부처합동(복지부)',org:'데이터안전정책과',date:'2026-06-15',
+ who:['의료·교육','AI·데이터'],status:'new',tier:'T1',
+ what:'의료데이터 종류별 가명처리 기준, 심의위원회 운영, 결합·반출 절차를 담았다. 의료 AI를 만들 때 먼저 볼 문서.',
+ note:'2026년 6월 게시된 2025.12. 판.',url:P+'12183'},
+{no:19,id:'g19',cat:'가명·데이터 활용',name:'합성데이터 생성 참조모델',doc:'2024.5.',org:'개인정보보호위원회',date:'2024-05-30',
+ who:['AI·데이터'],status:'keep',tier:'T1',
+ what:'합성데이터 생성 기술과 품질·재식별 위험 평가 지표를 정리한 기술 참조모델이다.',url:P+'10201'},
+{no:20,id:'g20',cat:'AI·신기술',name:'AI 개발·서비스를 위한 공개된 개인정보 처리 안내서',doc:'2024.7.',org:'개인정보보호위원회',date:'2024-07-19',
+ who:['AI·데이터'],status:'keep',tier:'T1',
+ what:'웹에 공개된 개인정보를 정당한 이익을 근거로 학습에 쓸 때 갖춰야 할 요건(목적 정당성·필요성·이익형량)과 안전조치를 정했다.',url:P+'10375'},
+{no:21,id:'g21',cat:'AI·신기술',name:'안전한 AI·데이터 활용을 위한 AI 프라이버시 리스크 관리 모델',doc:'2025.2.',org:'인공지능프라이버시팀',date:'2025-02-21',
+ who:['AI·데이터','공공기관'],status:'keep',tier:'T1',
+ what:'AI 수명주기 단계마다 프라이버시 리스크를 찾아 평가하고 줄이는 체계다. AI 거버넌스 문서를 만들 때 뼈대로 쓰기 좋다.',url:P+'11014'},
+{no:22,id:'g22',cat:'AI·신기술',name:'생성형 AI 개발·활용을 위한 개인정보 처리 안내서',doc:'2025.8.',org:'개인정보보호정책과',date:'2025-08-22',
+ who:['AI·데이터','민간기업'],status:'keep',tier:'T1',
+ what:'기획 → 학습 → 서비스 → 이용 4단계별로 적법 근거, 투명성, 정보주체 권리 보장, 안전조치를 정리했다.',url:P+'11439'},
+{no:23,id:'g23',cat:'안전조치·유출대응',name:'홈페이지 개인정보 노출방지 안내서',doc:'2024.4.',org:'조사총괄과',date:'2024-12-20',
+ who:['공공기관','민간기업','소상공인'],status:'keep',tier:'T1',
+ what:'검색엔진 노출, 관리자 페이지 설정 오류, 첨부파일 속 개인정보 같은 흔한 노출 경로를 점검하는 방법이다.',url:P+'10877'},
+{no:24,id:'g24',cat:'안전조치·유출대응',name:'개인정보 유출 등 사고대응 매뉴얼',doc:'2026.9.',org:'조사총괄과',date:'2026-09-11',
+ who:['공공기관','민간기업','소상공인','AI·데이터'],status:'new',tier:'T1',
+ what:'유출을 알게 된 때부터 72시간 안의 통지·신고, 조사 대응, 재발방지 대책까지의 순서를 정했다. 사고 나기 전에 미리 읽어 둬야 하는 문서.',
+ note:'2026년 9월 개정으로 제목이 「개인정보 유출등 대응 안내서」로 바뀌었다.',url:P+'12465'},
+{no:25,id:'g25',cat:'분야·대상별',name:'해외사업자의 개인정보 보호법 적용 안내서',doc:'2024.4.',org:'조사1과',date:'2024-04-04',
+ who:['해외사업자','민간기업'],status:'keep',tier:'T1',
+ what:'국내 이용자를 상대하는 해외 사업자에게 법이 어디까지 미치는지(역외적용)와 국내대리인 지정 의무를 설명한다.',url:P+'10059'},
+{no:26,id:'g26',cat:'총론·법령해설',name:'개인정보 손해배상책임 보장제도 안내서',doc:'2024.3.',org:'개인정보보호정책과',date:'2024-03-27',
+ who:['민간기업','소상공인'],status:'keep',tier:'T1',
+ what:'보험 가입·공제 또는 준비금 적립 의무가 생기는 대상과 매출·보유 규모별 최저 가입금액을 정리했다.',url:P+'10024'},
+{no:27,id:'g27',cat:'분야·대상별',name:'자율규제단체 참여사를 위한 업종별 개인정보 처리 가이드',doc:'2020.12. 개정',org:'자율보호정책과',date:'2020-12-31',
+ who:['소상공인','민간기업'],status:'old',tier:'T1',
+ what:'공인중개사업·대중골프장업·렌터카업·여행업·학원업·호텔업 6개 업종의 처리 실무를 업종별로 나눠 설명한다.',
+ note:'게시판에는 두 건(학원업·호텔업·공인중개사업 / 대중골프장업·렌터카업·여행업)으로 나뉘어 있고, 하나로 통합될 예정이다. 2020년 자료라 이후 법 개정 미반영.',url:P+'7053'},
+{no:28,id:'g28',cat:'분야·대상별',name:'소상공인을 위한 개인정보보호 핸드북',doc:'2024.12.',org:'개인정보보호정책과',date:'2024-12-30',
+ who:['소상공인'],status:'keep',tier:'T1',
+ what:'직원 몇 명 규모의 사업장이 실제로 해야 할 최소한의 조치만 추려 놓았다.',url:P+'10897'},
+{no:29,id:'g29',cat:'권리·처리방침',name:'개인정보 처리방침 작성지침',doc:'2026.4. 개정',org:'자율보호정책과',date:'2026-04-23',
+ who:['공공기관','민간기업','소상공인'],status:'new',tier:'T1',
+ what:'처리방침에 반드시 넣어야 할 항목과 문장 예시다. 별도로 「개인정보 처리방침 표준(안)」 서식도 게시돼 있다.',
+ note:'2026년 4월 개정판. 처리방침 평가제 대응의 기준 문서다.',url:P+'12018'},
+{no:30,id:'g30',cat:'영향평가·인증',name:'개인정보 영향평가 수행안내서',doc:'2025.10. 개정',org:'개인정보보호위원회',date:'2025-12-12',
+ who:['공공기관'],status:'keep',tier:'T1',
+ what:'영향평가 대상 기준(5만·50만·100만 명 등), 평가 절차, 산출물 양식과 개선계획 이행 점검을 다룬다.',url:P+'11680'},
+{no:31,id:'g31',cat:'영향평가·인증',name:'개인정보 영향평가 대가 산정가이드',doc:'2024.10.',org:'자율보호정책과',date:'2024-10-31',
+ who:['공공기관'],status:'keep',tier:'T1',
+ what:'영향평가 사업을 발주할 때 투입 공수와 대가를 산정하는 기준이다.',url:P+'10718'},
+{no:32,id:'g32',cat:'영향평가·인증',name:'정보보호 및 개인정보보호 관리체계(ISMS-P) 인증기준 안내서',doc:'2024.1. · 부처합동(과기부)',org:'자율보호정책과',date:'2024-01-17',
+ who:['공공기관','민간기업'],status:'keep',tier:'T1',
+ what:'ISMS-P 인증기준 항목별 요구사항과 증빙 예시다. 인증 심사를 준비할 때 쓴다.',url:P+'9862'},
+{no:33,id:'g33',cat:'총론·법령해설',name:'개인정보 보호 교육 업무 안내서',doc:'2024.12.',org:'자율보호정책과',date:'2025-01-21',
+ who:['공공기관','민간기업'],status:'keep',tier:'T1',
+ what:'법정 교육 대상과 횟수, 교육 내용 구성, 실시 기록 관리 방법을 정리했다.',url:P+'10948'},
+{no:34,id:'g34',cat:'마이데이터',name:'(전 분야 마이데이터) 개인정보 전송요구권 제도 안내서',doc:'2026.6. 개정',org:'범정부 마이데이터추진단',date:'2026-06-25',
+ who:['민간기업','공공기관'],status:'new',tier:'T1',
+ what:'정보주체가 내 데이터를 다른 곳으로 보내 달라고 요구할 수 있는 전송요구권의 적용 대상, 의무자 범위, 시행 일정이다.',
+ note:'2026년 6월 개정판.',url:P+'12199'},
+{no:35,id:'g35',cat:'마이데이터',name:'개인정보관리 전문기관 지정안내서 (일반전문기관 편)',doc:'2026.11.',org:'범정부 마이데이터추진단',date:'2026-11-05',
+ who:['민간기업'],status:'new',tier:'T1',
+ what:'일반전문기관 지정 요건, 심사 항목, 신청 서식이다. 게시물 하나에 세 유형(일반·특수·중계) 안내서와 양식이 함께 올라와 있다.',url:P+'12619'},
+{no:36,id:'g36',cat:'마이데이터',name:'개인정보관리 전문기관 지정안내서 (특수전문기관 편)',doc:'2026.11.',org:'범정부 마이데이터추진단',date:'2026-11-05',
+ who:['민간기업'],status:'new',tier:'T1',
+ what:'특정 분야 데이터를 다루는 특수전문기관의 지정 요건과 심사 기준이다.',url:P+'12619'},
+{no:37,id:'g37',cat:'마이데이터',name:'개인정보관리 전문기관 지정안내서 (중계전문기관 편)',doc:'2026.11.',org:'범정부 마이데이터추진단',date:'2026-11-05',
+ who:['민간기업'],status:'new',tier:'T1',
+ what:'전송 중계를 맡는 중계전문기관의 지정 요건과 심사 기준이다.',url:P+'12619'},
+{no:38,id:'g38',cat:'마이데이터',name:'일반수신자 등재 안내서',doc:'미확인',org:'범정부 마이데이터추진단',date:'',
+ who:['민간기업'],status:'keep',tier:'T3',
+ what:'마이데이터 전송 체계에서 일반수신자로 등재하려는 자의 요건과 등재 절차를 다루는 문서다.',
+ note:'개인정보위 안내서 게시판에서 개별 게시물을 찾지 못했다. 마이데이터 포털(온마이데이터) 쪽에 있을 가능성이 커서 링크는 전체 목록 공지로 걸어 두었다. 확인 후 교체할 것.',url:BASEURL},
+{no:39,id:'g39',cat:'마이데이터',name:'전 분야 마이데이터 전송 절차 및 기술 가이드라인',doc:'2025.4. · 표준 API 규격 포함',org:'범정부 마이데이터추진단',date:'2025-04-02',
+ who:['민간기업','AI·데이터'],status:'keep',tier:'T1',
+ what:'전송 절차와 보안 요건, 마이데이터 표준 API 규격·명세를 담은 기술 문서다.',url:P+'11106'},
+{no:40,id:'g40',cat:'AI·신기술',name:'공공 AX 프라이버시 보호 안내서',doc:'2026.7.',org:'인공지능프라이버시팀',date:'2026-08-31',
+ who:['공공기관','AI·데이터'],status:'new',tier:'T1',
+ what:'공공기관이 AI 전환(AX)을 추진할 때 기획·도입·운영 단계에서 지켜야 할 프라이버시 보호 조치를 정리했다.',
+ note:'2026년 신규 발간.',url:P+'12436'},
+{no:41,id:'g41',cat:'총론·법령해설',name:'과징금 투자감경제도 안내서',doc:'2026.9.',org:'조사총괄과',date:'2026-09-11',
+ who:['민간기업','공공기관'],status:'new',tier:'T1',
+ what:'개인정보 보호에 쓴 투자를 과징금 산정 때 감경 요소로 인정받기 위한 요건과 입증 자료다.',
+ note:'2026년 신규 발간.',url:P+'12468'},
+{no:42,id:'g42',cat:'총론·법령해설',name:'개인정보 보호책임자 지정·신고 실무 매뉴얼',doc:'2026.9.',org:'디지털소통팀',date:'2026-09-15',
+ who:['공공기관','민간기업','소상공인'],status:'new',tier:'T1',
+ what:'CPO 지정 요건(자격·독립성), 신고 방법, 수행해야 할 업무 범위를 정리했다.',
+ note:'2026년 9월 발간. CPO 자격 요건 강화 시행에 맞춘 문서다.',url:P+'12501'},
+];
+const SHORT={g01:'질의응답 모음집',g02:'법령·지침 해설서',g03:'처리 통합 안내서',g04:'분야별 안내서',g05:'긴급상황 처리',g06:'아동·청소년',
+ g07:'자기게시물 접근배제',g08:'자동화된 결정 권리',g09:'안전성 확보조치',g10:'생체정보',g11:'고정형 영상기기',g12:'이동형 영상기기',
+ g13:'합성데이터 활용',g14:'스마트도시',g15:'가명정보 가이드라인',g16:'공공 가명정보 제공',g17:'교육분야 가명·익명',g18:'보건의료 데이터',
+ g19:'합성데이터 참조모델',g20:'공개된 개인정보 처리',g21:'AI 프라이버시 리스크',g22:'생성형 AI 처리',g23:'홈페이지 노출방지',
+ g24:'유출 사고대응',g25:'해외사업자 적용',g26:'손해배상책임 보장',g27:'업종별 처리 가이드',g28:'소상공인 핸드북',g29:'처리방침 작성지침',
+ g30:'영향평가 수행',g31:'영향평가 대가산정',g32:'ISMS-P 인증기준',g33:'보호 교육 업무',g34:'전송요구권 제도',g35:'전문기관(일반)',
+ g36:'전문기관(특수)',g37:'전문기관(중계)',g38:'일반수신자 등재',g39:'마이데이터 전송 기술',g40:'공공 AX 프라이버시',
+ g41:'과징금 투자감경',g42:'CPO 지정·신고'};
+const ST={new:'최신 개정',keep:'현행',old:'구판 주의'};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F={cat:'',who:'',st:'',q:''};
+$('#asof').textContent=ASOF;$('#base').textContent=BASE;$('#cnt').textContent=ITEMS.length;$('#baseurl').href=BASEURL;
+
+// 2026년에 바뀐 안내서
+const NEW=ITEMS.filter(i=>i.status==='new').sort((a,b)=>b.date.localeCompare(a.date));
+$('#tl').innerHTML=NEW.map(i=>`<div class="soon"><b>${i.date}</b>${esc(SHORT[i.id])}<br><span>${esc(i.doc)} · ${esc(i.org)}</span></div>`).join('');
+$('#tl').querySelectorAll('div').forEach((el,k)=>el.onclick=()=>jump(NEW[k].id));
+
+// 분류 × 대상 매트릭스
+$('#mx').innerHTML='<thead><tr><th>분류</th>'+WHOS.map(w=>'<th>'+w+'</th>').join('')+'</tr></thead><tbody>'+
+  CATS.map(c=>'<tr><th>'+c+'</th>'+WHOS.map(w=>'<td>'+ITEMS.filter(i=>i.cat===c&&i.who.includes(w))
+    .map(i=>`<a data-id="${i.id}">${esc(SHORT[i.id])}</a>`).join('')+'</td>').join('')+'</tr>').join('')+'</tbody>';
+$('#mx').querySelectorAll('a').forEach(a=>a.onclick=()=>jump(a.dataset.id));
+
+function jump(id){F.cat=F.who=F.st=F.q='';$('#q').value='';draw();
+  const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:'smooth'});
+  el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1800);}
+
+function chips(el,key,opts,label,labels){
+  el.innerHTML='';[['','전체 '+label],...opts.map(o=>[o,o])].forEach(([v,l],k)=>{
+    const b=document.createElement('button');b.textContent=labels&&k?labels[k-1]:l;b.className=F[key]===v?'on':'';
+    b.onclick=()=>{F[key]=v;draw();};el.append(b);});
+}
+function hit(i){
+  if(F.cat&&i.cat!==F.cat)return false;
+  if(F.who&&!i.who.includes(F.who))return false;
+  if(F.st&&i.status!==F.st)return false;
+  if(F.q){const s=[i.no,i.name,i.org,i.what,i.note,i.doc,i.cat,i.who.join(' ')].join(' ').toLowerCase();
+    if(!F.q.toLowerCase().split(/\s+/).every(w=>s.includes(w)))return false;}
+  return true;
+}
+function draw(){
+  chips($('#fCat'),'cat',CATS,'분류');chips($('#fWho'),'who',WHOS,'대상');
+  chips($('#fSt'),'st',Object.keys(ST),'상태',Object.values(ST));
+  const L=$('#list');L.innerHTML='';
+  const list=ITEMS.filter(hit);
+  if(!list.length){L.innerHTML='<p style="color:var(--mut)">조건에 맞는 안내서가 없습니다.</p>';return;}
+  CATS.forEach(c=>{
+    const g=list.filter(i=>i.cat===c);if(!g.length)return;
+    L.insertAdjacentHTML('beforeend',`<div class="grp">${c} (${g.length})</div><div class="cards">${g.map(card).join('')}</div>`);
+  });
+}
+function card(i){
+  return `<div class="c" id="${i.id}"><div class="top"><span class="st ${i.status}">${ST[i.status]}</span><span class="kind">${esc(i.cat)}</span>
+<span class="no">#${i.no}</span></div>
+<h3>${esc(i.name)}</h3><div class="org">${esc(i.org)}${i.doc?' · '+esc(i.doc):''}${i.date?' · 게시 '+i.date:''}</div>
+<div class="ins">${i.who.map(w=>'<span>'+w+'</span>').join('')}</div>
+<p>${esc(i.what)}</p>
+${i.note?'<div class="chg"><b>참고</b> '+esc(i.note)+'</div>':''}
+<div class="src"><span class="tier ${i.tier}">${i.tier}</span><a href="${esc(i.url)}" target="_blank" rel="noopener">원문 ↗</a></div></div>`;
+}
+$('#q').oninput=e=>{F.q=e.target.value.trim();draw();};
+draw();
+</script></body></html>
